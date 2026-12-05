@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA Preview and Validator: Google Ads Headline Checker | theaipublisher.in</title>
+<meta name="description" content="Free Google Ads RSA preview tool and validator. Check up to 15 headlines and 4 descriptions for 30 and 90 character limits, duplicates and pin conflicts, and preview rotating combinations on mobile and desktop.">
+<link rel="canonical" href="https://theaipublisher.in/tools/rsa-preview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Ads RSA Preview and Validator | theaipublisher.in">
+<meta property="og:description" content="Validate responsive search ad headlines and descriptions, simulate pinning, and preview combinations before you upload to Google Ads.">
+<meta property="og:url" content="https://theaipublisher.in/tools/rsa-preview/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"RSA Preview and Validator","url":"https://theaipublisher.in/tools/rsa-preview/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free Google Ads responsive search ad preview tool and validator with character counts, duplicate and near duplicate detection, a pinning simulator, rotating mobile and desktop previews and CSV export."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many headlines and descriptions can an RSA have?","acceptedAnswer":{"@type":"Answer","text":"A responsive search ad accepts up to 15 headlines of 30 characters each and up to 4 descriptions of 90 characters each."}},{"@type":"Question","name":"Should I pin headlines in an RSA?","acceptedAnswer":{"@type":"Answer","text":"Pin only what must always appear, such as a brand name or a legal line. Heavy pinning reduces the combinations Google can test and often lowers ad strength."}},{"@type":"Question","name":"Does this tool send my ad copy to Google?","acceptedAnswer":{"@type":"Answer","text":"No. Validation and previews run in your browser only. Nothing is uploaded or shared."}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">theai<span>publisher</span>.in</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../utm-builder/">UTM Builder</a>
+      <a href="../ad-specs-checker/">Ad Specs Checker</a>
+      <a href="../rsa-preview/" class="active">RSA Preview</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Google Ads RSA preview tool and validator</h1>
+    <p>Paste your responsive search ad headlines and descriptions and check them before upload: live character counts, duplicate and near duplicate detection, pin conflicts, and rotating previews that show how combinations will read on mobile and desktop.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="panel">
+      <h2>1. Paste your RSA assets</h2>
+      <label for="headlinesInput">Headlines, one per line (up to 15, 30 characters each)</label>
+      <textarea id="headlinesInput" rows="8" placeholder="One headline per line, for example:&#10;Running Shoes on Sale&#10;Free Delivery Over Rs 999&#10;Top Rated Sports Shoes"></textarea>
+      <p class="count" id="headlinesCount"></p>
+      <label for="descriptionsInput">Descriptions, one per line (up to 4, 90 characters each)</label>
+      <textarea id="descriptionsInput" rows="4" placeholder="One description per line"></textarea>
+      <p class="count" id="descriptionsCount"></p>
+      <div class="row">
+        <div>
+          <label for="displayUrlInput">Display URL (for the preview)</label>
+          <input type="text" id="displayUrlInput" placeholder="www.example.com">
+        </div>
+        <div>
+          <label for="pathInput">Display path (optional)</label>
+          <input type="text" id="pathInput" placeholder="running-shoes">
+        </div>
+      </div>
+      <div id="issuesBox" class="warning-box hidden" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Pinning simulator</h2>
+      <p class="small">Pin a headline to position 1, 2 or 3 to lock it into that slot in every preview combination. Leave headlines unpinned to let them rotate. The validator flags two headlines pinned to the same position.</p>
+      <div id="pinControls"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Preview combinations</h2>
+      <div class="actions">
+        <button class="btn secondary" id="prevComboBtn" type="button">Previous combination</button>
+        <button class="btn" id="nextComboBtn" type="button">Next combination</button>
+      </div>
+      <p id="comboLabel" class="small"></p>
+      <h3>Desktop preview</h3>
+      <div class="ad-preview desktop">
+        <div class="ad-url" id="desktopUrl">www.example.com</div>
+        <div class="ad-headline" id="desktopHeadline">Your headline combination will appear here</div>
+        <div class="ad-desc" id="desktopDesc">Your description will appear here.</div>
+      </div>
+      <h3>Mobile preview</h3>
+      <div class="ad-preview mobile">
+        <div class="ad-url" id="mobileUrl">www.example.com</div>
+        <div class="ad-headline" id="mobileHeadline">Your headline combination will appear here</div>
+        <div class="ad-desc" id="mobileDesc">Your description will appear here.</div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="copyBtn" type="button">Copy headlines and descriptions</button>
+        <button class="btn secondary" id="exportBtn" type="button">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Headline suggestions (formula based, no AI, no API)</h2>
+      <p class="small">Fill in what you are selling and this tool builds proven headline formulas around it, trimmed to the 30 character limit. Edit the results before you use them.</p>
+      <div class="row">
+        <div><label for="sgProduct">Product or service</label><input type="text" id="sgProduct" placeholder="Running Shoes"></div>
+        <div><label for="sgBenefit">Main benefit</label><input type="text" id="sgBenefit" placeholder="Lightweight Comfort"></div>
+        <div><label for="sgLocation">Location (optional)</label><input type="text" id="sgLocation" placeholder="Delhi"></div>
+      </div>
+      <div class="row">
+        <div><label for="sgOffer">Offer (optional)</label><input type="text" id="sgOffer" placeholder="Flat 40% Off"></div>
+        <div><label for="sgCta">Call to action</label><input type="text" id="sgCta" placeholder="Shop Now"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="suggestBtn" type="button">Generate suggestions</button>
+        <button class="btn secondary" id="addSuggestionsBtn" type="button">Add suggestions to headlines</button>
+      </div>
+      <label for="sgOutput">Suggestions</label>
+      <textarea id="sgOutput" rows="6" readonly placeholder="Suggestions will appear here, one per line"></textarea>
+      <p id="sgStatus" class="small" role="status"></p>
+    </section>
+
+    <section class="howto panel">
+      <h2>How to use this RSA preview and validator</h2>
+      <ol>
+        <li>Paste up to 15 headlines and 4 descriptions, one per line. Character counts update live, 30 for headlines and 90 for descriptions.</li>
+        <li>Read the validation box. It flags over limit assets, exact and near duplicates, too few assets, and pin conflicts.</li>
+        <li>Use the pinning simulator only for assets that must always show, then step through combinations with the Next and Previous buttons.</li>
+        <li>Check the mobile preview carefully. Long headline sets can read badly in narrow widths even when every count passes.</li>
+        <li>Copy the finished set, or export a CSV with character counts and pin positions for client approval or your records.</li>
+      </ol>
+      <p>Strong RSAs mix angles: the product, the offer, the proof and the call to action. Fifteen near identical headlines give Google nothing to learn from, which is why this validator calls out near duplicates instead of only exact copies.</p>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>How many headlines and descriptions can an RSA have?</summary><p>A responsive search ad accepts up to 15 headlines of 30 characters each and up to 4 descriptions of 90 characters each. This tool enforces the same limits.</p></details>
+      <details><summary>Should I pin headlines in an RSA?</summary><p>Pin only what must always appear, such as a brand name or a legal line. Heavy pinning reduces the combinations Google can test and often lowers ad strength. The simulator here lets you see the cost of pinning before you commit.</p></details>
+      <details><summary>What counts as a near duplicate?</summary><p>Two headlines that share most of the same words, for example word order swaps or one word changed. This tool flags pairs with very high word overlap so you can rewrite one of them into a genuinely different angle.</p></details>
+      <details><summary>Does this tool send my ad copy to Google?</summary><p>No. Validation and previews run in your browser only. Nothing is uploaded or shared, and closing the tab clears everything.</p></details>
+      <details><summary>Are the headline suggestions written by AI?</summary><p>No. They are built from fixed formulas around the product, benefit, location, offer and call to action you type in. No API is called and nothing leaves your browser.</p></details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="../utm-builder/">Bulk UTM Builder</a>
+      <a href="../ad-specs-checker/">Ad Specs Checker</a>
+      <a href="../rsa-preview/">RSA Preview and Validator</a>
+    </nav>
+    <p class="small">&copy; <span data-year>2026</span> theaipublisher.in. Free tools for performance marketers. Not affiliated with Google or Meta.</p>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/rsa-preview.js"></script>
+</body>
+</html>

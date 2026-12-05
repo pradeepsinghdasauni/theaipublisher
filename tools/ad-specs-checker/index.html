@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ad Specs Checker: Meta, Google PMax, Demand Gen and YouTube | theaipublisher.in</title>
+<meta name="description" content="Free ad specs checker. Check image and video dimensions, aspect ratio, file size and duration against Meta ad specs, Google Performance Max and Demand Gen asset specs and YouTube ad specs. Files are checked in your browser and never uploaded.">
+<link rel="canonical" href="https://theaipublisher.in/tools/ad-specs-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ad Specs Checker for Meta, Google and YouTube Ads | theaipublisher.in">
+<meta property="og:description" content="Drop in a creative and get a pass or fail on size, ratio, file size and duration for Meta, PMax, Demand Gen and YouTube placements, plus PMax text length checks.">
+<meta property="og:url" content="https://theaipublisher.in/tools/ad-specs-checker/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Ad Specs Checker","url":"https://theaipublisher.in/tools/ad-specs-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free checker for Meta ad specs, Google Performance Max and Demand Gen asset specs and YouTube ad specs. Checks file dimensions, aspect ratio, file size, video duration and text asset lengths locally in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my creative files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read by your browser on your device only. It is never uploaded, stored or sent anywhere."}},{"@type":"Question","name":"What are the Facebook ad specs for Reels?","acceptedAnswer":{"@type":"Answer","text":"Reels and Stories placements use 1080 x 1920 pixels, a 9:16 aspect ratio. Videos can be MP4 or MOV. Keep key text away from the top and bottom edges where the interface overlays sit."}},{"@type":"Question","name":"What image sizes does Performance Max need?","acceptedAnswer":{"@type":"Answer","text":"Performance Max accepts landscape images at 1200 x 628, square at 1200 x 1200 and portrait at 960 x 1200, each up to 5 MB, plus square and landscape logos."}},{"@type":"Question","name":"What are the Performance Max text limits?","acceptedAnswer":{"@type":"Answer","text":"Headlines up to 30 characters, long headlines up to 90 characters, descriptions up to 90 characters and a business name up to 25 characters."}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">theai<span>publisher</span>.in</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../utm-builder/">UTM Builder</a>
+      <a href="../ad-specs-checker/" class="active">Ad Specs Checker</a>
+      <a href="../rsa-preview/">RSA Preview</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Ad specs checker for Meta, Google and YouTube ads</h1>
+    <p>Pick a platform and placement, drop in your image or video, and get a clear pass or fail on dimensions, aspect ratio, file size and duration, with the exact fix for anything that fails. Your file never leaves your device.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="panel">
+      <h2>1. Choose the platform and placement</h2>
+      <div class="row">
+        <div>
+          <label for="platformSelect">Platform</label>
+          <select id="platformSelect">
+            <option value="meta">Meta Ads (Facebook and Instagram)</option>
+            <option value="google_pmax">Google Ads Performance Max</option>
+            <option value="google_demandgen">Google Ads Demand Gen</option>
+            <option value="youtube">YouTube Ads</option>
+          </select>
+        </div>
+        <div>
+          <label for="placementSelect">Placement and asset type</label>
+          <select id="placementSelect"></select>
+        </div>
+      </div>
+      <h3>Specs this placement is checked against</h3>
+      <ul id="ruleSummary"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>2. Drop in your creative file</h2>
+      <p class="note">Privacy: the file is checked locally in your browser using built in browser file reading. It is never uploaded to a server, never stored, and disappears when you close the tab.</p>
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose or drop a creative file">
+        <p><strong>Click to choose a file, or drag and drop it here</strong></p>
+        <p class="small">The checker reads the dimensions, ratio, file size and, for video, the duration.</p>
+      </div>
+      <input type="file" id="fileInput" class="hidden">
+    </section>
+
+    <section class="panel hidden" id="fileResultsPanel">
+      <h2>File check results</h2>
+      <p id="fileMeta" class="small"></p>
+      <table>
+        <thead><tr><th>Check</th><th>Result</th><th>Detail</th><th>Fix</th></tr></thead>
+        <tbody id="fileResultsBody"></tbody>
+      </table>
+      <p class="small">A WARN on dimensions means the ratio and minimum size are fine but the file is not the recommended pixel size, so it may look softer than a native export.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Check Performance Max and Demand Gen text assets</h2>
+      <p class="small">One asset per line. Counts update as you type. Limits: headlines 30 characters, long headlines 90, descriptions 90, business name 25.</p>
+      <label for="txtHeadlines">Headlines (max 30 characters each, up to 15)</label>
+      <textarea id="txtHeadlines" rows="4" placeholder="One headline per line"></textarea>
+      <p class="count" id="txtHeadlinesCount"></p>
+      <label for="txtLongHeadlines">Long headlines (max 90 characters each, up to 5)</label>
+      <textarea id="txtLongHeadlines" rows="3" placeholder="One long headline per line"></textarea>
+      <p class="count" id="txtLongHeadlinesCount"></p>
+      <label for="txtDescriptions">Descriptions (max 90 characters each, up to 5)</label>
+      <textarea id="txtDescriptions" rows="3" placeholder="One description per line"></textarea>
+      <p class="count" id="txtDescriptionsCount"></p>
+      <label for="txtBusinessName">Business name (max 25 characters)</label>
+      <input type="text" id="txtBusinessName" placeholder="Your brand name">
+      <p class="count" id="txtBusinessNameCount"></p>
+      <div class="actions">
+        <button class="btn" id="checkTextBtn" type="button">Check text assets</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="textResultsPanel">
+      <h2>Text check results</h2>
+      <table>
+        <thead><tr><th>Check</th><th>Result</th><th>Detail</th><th>Fix</th></tr></thead>
+        <tbody id="textResultsBody"></tbody>
+      </table>
+    </section>
+
+    <section class="howto panel">
+      <h2>How to use this ad specs checker</h2>
+      <ol>
+        <li>Select the platform, Meta, Performance Max, Demand Gen or YouTube, then the placement and asset type.</li>
+        <li>Read the specs summary so you know the recommended size before you export from your design tool.</li>
+        <li>Drop the finished image or video into the checker. It reads the file on your device and reports pass or fail per rule, with the exact fix for each failure.</li>
+        <li>For Performance Max and Demand Gen, paste your headlines, long headlines, descriptions and business name into the text checker to catch anything over the character limit before you upload.</li>
+      </ol>
+      <p>Most rejected or cropped ads fail on three things: a ratio the placement does not accept, a file over the size limit (5 MB for Google image assets, 30 MB for Meta images), and text assets pasted in over the character limit. Checking all three before upload takes under a minute.</p>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Are my creative files uploaded?</summary><p>No. The file is read by your browser on your device only. It is never uploaded, stored or sent anywhere, which is why this checker also works offline once the page has loaded.</p></details>
+      <details><summary>What are the Facebook ad specs for Reels?</summary><p>Reels and Stories placements use 1080 x 1920 pixels, a 9:16 aspect ratio. Videos can be MP4 or MOV. Keep key text away from the top and bottom edges where the app interface overlays sit.</p></details>
+      <details><summary>What image sizes does Performance Max need?</summary><p>Performance Max accepts landscape images at 1200 x 628, square at 1200 x 1200 and portrait at 960 x 1200, each up to 5 MB, plus a square logo at 1200 x 1200 and a landscape logo at 1200 x 300.</p></details>
+      <details><summary>What are the Performance Max text limits?</summary><p>Headlines up to 30 characters, long headlines up to 90 characters, descriptions up to 90 characters and a business name up to 25 characters. This page checks all four.</p></details>
+      <details><summary>Why did my dimensions get a WARN instead of a PASS or FAIL?</summary><p>A WARN means your ratio and minimum width are accepted, but the file is not the recommended pixel size. The ad will run, but a native size export will usually look sharper.</p></details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="../utm-builder/">Bulk UTM Builder</a>
+      <a href="../ad-specs-checker/">Ad Specs Checker</a>
+      <a href="../rsa-preview/">RSA Preview and Validator</a>
+    </nav>
+    <p class="small">&copy; <span data-year>2026</span> theaipublisher.in. Free tools for performance marketers. Not affiliated with Google or Meta. Specs change over time, so confirm critical launches against the official platform guides.</p>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/ad-specs-checker.js"></script>
+</body>
+</html>

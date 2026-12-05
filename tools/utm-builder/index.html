@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTM Builder: Free Bulk UTM Generator with GA4 Preview | theaipublisher.in</title>
+<meta name="description" content="Free bulk UTM builder. Tag one link or up to 500 links at once with presets for Google Ads, Meta Ads, WhatsApp and email, a GA4 channel preview, a campaign naming builder and CSV export. No sign up.">
+<link rel="canonical" href="https://theaipublisher.in/tools/utm-builder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bulk UTM Builder and UTM Generator | theaipublisher.in">
+<meta property="og:description" content="Build UTM tagged links in bulk with GA4 channel preview, presets, naming conventions and CSV export. Free and fully in your browser.">
+<meta property="og:url" content="https://theaipublisher.in/tools/utm-builder/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Bulk UTM Builder","url":"https://theaipublisher.in/tools/utm-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free bulk UTM builder and UTM generator with GA4 channel group preview, channel presets, a campaign naming convention builder and CSV export."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a UTM builder?","acceptedAnswer":{"@type":"Answer","text":"A UTM builder adds tracking parameters such as utm_source, utm_medium and utm_campaign to a URL so analytics tools like GA4 can report exactly which campaign sent each visit."}},{"@type":"Question","name":"How many links can I build at once?","acceptedAnswer":{"@type":"Answer","text":"Up to 500 links in one run. Paste one URL per line, or paste CSV rows with per row source, medium, campaign, term and content values."}},{"@type":"Question","name":"What does the GA4 channel preview show?","acceptedAnswer":{"@type":"Answer","text":"It shows the GA4 default channel group your source and medium values are likely to land in, so you can catch values that would fall into Unassigned before you launch."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Links are built in your browser only. Nothing is sent to a server."}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">theai<span>publisher</span>.in</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../utm-builder/" class="active">UTM Builder</a>
+      <a href="../ad-specs-checker/">Ad Specs Checker</a>
+      <a href="../rsa-preview/">RSA Preview</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>UTM Builder: build UTM links one at a time or 500 in bulk</h1>
+    <p>This free UTM generator adds clean, consistent tracking parameters to your campaign links, previews the GA4 channel each link will report under, and warns you about missing parameters and duplicates before you launch.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <section class="panel">
+      <h2>1. Add your base URL or URLs</h2>
+      <div class="checkline">
+        <label style="margin:0"><input type="radio" name="mode" value="single" checked> Single URL</label>
+        <label style="margin:0"><input type="radio" name="mode" value="bulk"> Bulk mode</label>
+      </div>
+      <div id="singleWrap">
+        <label for="baseUrl">Base URL</label>
+        <input type="url" id="baseUrl" placeholder="https://example.com/landing-page">
+      </div>
+      <div id="bulkWrap" class="hidden">
+        <label for="bulkInput">Bulk input: one URL per line, or CSV rows</label>
+        <textarea id="bulkInput" rows="8" placeholder="https://example.com/page-one&#10;https://example.com/page-two&#10;&#10;CSV format also works, one row per link:&#10;url, utm_source, utm_medium, utm_campaign, utm_term, utm_content"></textarea>
+        <p class="small">Up to 500 URLs or rows. In CSV rows, any value you leave blank falls back to the shared UTM values below. A header row starting with url is skipped.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Set the UTM values</h2>
+      <label for="presetSelect">Start from a preset (optional)</label>
+      <select id="presetSelect">
+        <option value="">Choose a preset</option>
+        <option value="google">Google Ads (google / cpc)</option>
+        <option value="meta">Meta Ads, Facebook (facebook / paid_social)</option>
+        <option value="instagram">Instagram Ads (instagram / paid_social)</option>
+        <option value="whatsapp">WhatsApp (whatsapp / social)</option>
+        <option value="email">Email (newsletter / email)</option>
+        <option value="linkedin">LinkedIn Ads (linkedin / paid_social)</option>
+        <option value="youtube">YouTube Ads (youtube / paid_video)</option>
+      </select>
+      <div class="row">
+        <div>
+          <label for="utmSource">utm_source *</label>
+          <input type="text" id="utmSource" placeholder="google">
+        </div>
+        <div>
+          <label for="utmMedium">utm_medium *</label>
+          <input type="text" id="utmMedium" placeholder="cpc">
+        </div>
+        <div>
+          <label for="utmCampaign">utm_campaign *</label>
+          <input type="text" id="utmCampaign" placeholder="diwali_sale_2026">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="utmTerm">utm_term (optional, keyword or audience)</label>
+          <input type="text" id="utmTerm" placeholder="running+shoes">
+        </div>
+        <div>
+          <label for="utmContent">utm_content (optional, creative variant)</label>
+          <input type="text" id="utmContent" placeholder="video_v1">
+        </div>
+      </div>
+      <label class="checkline"><input type="checkbox" id="lowercaseToggle" checked> Force all UTM values to lowercase (recommended, keeps GA4 reporting clean)</label>
+
+      <h3>Campaign naming convention builder</h3>
+      <p class="small">Fill the parts you use and apply. The joined name is written into utm_campaign above, using your separator and replacing spaces.</p>
+      <div class="row">
+        <div><label for="ncBrand">Brand or product</label><input type="text" id="ncBrand" placeholder="brand"></div>
+        <div><label for="ncObjective">Objective</label><input type="text" id="ncObjective" placeholder="sales"></div>
+        <div><label for="ncGeo">Geo</label><input type="text" id="ncGeo" placeholder="in"></div>
+      </div>
+      <div class="row">
+        <div><label for="ncAudience">Audience</label><input type="text" id="ncAudience" placeholder="broad"></div>
+        <div><label for="ncOffer">Offer or theme</label><input type="text" id="ncOffer" placeholder="diwali"></div>
+        <div><label for="ncDate">Date (YYYYMM)</label><input type="text" id="ncDate" placeholder="202611"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="ncSeparator">Separator</label>
+          <select id="ncSeparator">
+            <option value="_">Underscore _</option>
+            <option value="-">Hyphen -</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="applyNamingBtn" type="button">Apply naming to utm_campaign</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="generateBtn" type="button">Generate links</button>
+        <button class="btn secondary" id="copyAllBtn" type="button">Copy all links</button>
+        <button class="btn secondary" id="exportBtn" type="button">Export CSV</button>
+      </div>
+      <p id="statusLine" class="small" role="status"></p>
+    </section>
+
+    <section class="panel hidden" id="resultsPanel">
+      <h2>Results</h2>
+      <p><strong id="resultCount"></strong></p>
+      <p id="warnSummary" class="small"></p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Generated URL</th><th>GA4 channel preview</th><th>Warnings</th><th>Copy</th></tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+      <p class="small">Warnings flag missing utm_source, utm_medium or utm_campaign, base URLs that already carried UTM parameters (the old values are replaced), and generated links that duplicate an earlier row. The GA4 channel preview is a guide based on common source and medium values, not a guarantee of how a specific GA4 property is configured.</p>
+    </section>
+
+    <section class="howto panel">
+      <h2>How to use this UTM builder</h2>
+      <ol>
+        <li>Pick single mode for one landing page, or bulk mode to paste up to 500 URLs or CSV rows.</li>
+        <li>Choose a preset for Google Ads, Meta Ads, WhatsApp or email, or type your own source and medium.</li>
+        <li>Set the campaign name yourself, or build it with the naming convention builder so every link follows the same pattern.</li>
+        <li>Click Generate links and check the GA4 channel preview and the warnings column.</li>
+        <li>Copy links one by one, copy the full list, or export a CSV with the base URL, generated URL, channel preview and warnings for your records.</li>
+      </ol>
+      <p>Good UTM hygiene is simple: keep values lowercase, never use spaces, use the same source and medium spellings every time, and never tag internal links on your own site. Inconsistent values are the main reason campaigns end up split across Paid Search, Paid Social and Unassigned in GA4.</p>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>What is a UTM builder?</summary><p>A UTM builder adds tracking parameters such as utm_source, utm_medium and utm_campaign to a URL so analytics tools like GA4 can report exactly which campaign sent each visit.</p></details>
+      <details><summary>How many links can I build at once?</summary><p>Up to 500 links in one run. Paste one URL per line, or paste CSV rows with per row source, medium, campaign, term and content values.</p></details>
+      <details><summary>What does the GA4 channel preview show?</summary><p>It shows the GA4 default channel group your source and medium values are likely to land in, so you can catch values that would fall into Unassigned before you launch. It is a preview based on common values, and a GA4 property with custom channel groups can differ.</p></details>
+      <details><summary>Why force lowercase?</summary><p>GA4 treats Google and google as different sources. Forcing lowercase stops the same campaign splitting into two rows in your reports.</p></details>
+      <details><summary>Is my data uploaded?</summary><p>No. Links are built in your browser only. Nothing is sent to a server, and closing the tab clears everything.</p></details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="../utm-builder/">Bulk UTM Builder</a>
+      <a href="../ad-specs-checker/">Ad Specs Checker</a>
+      <a href="../rsa-preview/">RSA Preview and Validator</a>
+    </nav>
+    <p class="small">&copy; <span data-year>2026</span> theaipublisher.in. Free tools for performance marketers. Not affiliated with Google or Meta.</p>
+  </div>
+</footer>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/utm-builder.js"></script>
+</body>
+</html>
