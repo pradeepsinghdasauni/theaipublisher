@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var t="light";try{t=localStorage.getItem("aipub-theme")==="dark"?"dark":"light";}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
 <title>Free Performance Marketing Tools for Google Ads and Meta Ads | theaipublisher.in</title>
 <meta name="description" content="Free browser based tools for performance marketers: a bulk UTM builder, an ad specs checker for Meta, Google and YouTube, and a Google Ads RSA preview and validator. No sign up, no data leaves your browser.">
 <link rel="canonical" href="https://theaipublisher.in/">
@@ -11,6 +12,9 @@
 <meta property="og:description" content="Bulk UTM builder, ad specs checker and RSA preview tools for Google Ads and Meta Ads marketers. Free, no sign up, runs in your browser.">
 <meta property="og:url" content="https://theaipublisher.in/">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"theaipublisher.in","url":"https://theaipublisher.in/","description":"Free performance marketing tools for Google Ads and Meta Ads advertisers."}
@@ -24,41 +28,157 @@
       <a href="tools/utm-builder/">UTM Builder</a>
       <a href="tools/ad-specs-checker/">Ad Specs Checker</a>
       <a href="tools/rsa-preview/">RSA Preview</a>
+      <a href="#pricing">Pricing</a>
     </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="btn" href="tools/utm-builder/">Try free tools</a>
+    </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
+    <span class="badge">Free tools for Google Ads and Meta Ads advertisers</span>
     <h1>Free performance marketing tools for Google Ads and Meta Ads</h1>
     <p>Practical tools built for media buyers, freelancers and small agencies. Everything runs in your browser. No sign up, no upload, no cost.</p>
+    <div class="hero-ctas">
+      <a class="btn large" href="tools/utm-builder/">Start with the UTM Builder</a>
+      <a class="btn large secondary" href="#tools">See all tools</a>
+    </div>
+    <p class="hero-note">Free to use. Your links, files and ad copy never leave your device.</p>
+
+    <div class="app-preview" aria-hidden="true">
+      <div class="app-preview-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="bar-url">theaipublisher.in/tools/utm-builder/</span></div>
+      <div class="app-preview-body">
+        <div class="app-preview-side">
+          <p class="side-label">Tools</p>
+          <ul>
+            <li class="current">UTM Builder</li>
+            <li>Ad Specs Checker</li>
+            <li>RSA Preview</li>
+          </ul>
+          <p class="side-label" style="margin-top:18px">Resources</p>
+          <ul>
+            <li>How it works</li>
+            <li>Pricing</li>
+          </ul>
+        </div>
+        <div class="app-preview-main">
+          <h3>Bulk UTM Builder</h3>
+          <p class="sub">Create bulk UTM links for Google Ads and Meta Ads</p>
+          <div class="mock-row">
+            <div class="mock-field"><label>Campaign name</label><div class="mock-input">diwali_sale_2026</div></div>
+            <div class="mock-field"><label>Medium</label><div class="mock-input">cpc</div></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-field"><label>Source</label><div class="mock-input">google</div></div>
+            <div class="mock-field"><label>Content (optional)</label><div class="mock-input">video_v1</div></div>
+          </div>
+          <span class="mock-btn">Generate links</span>
+          <table class="mock-table">
+            <thead><tr><th>Generated URL</th><th>GA4 channel</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>example.com/?utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=diwali_sale_2026</td><td><span class="pill">Paid Search</span></td><td>OK</td></tr>
+              <tr><td>example.com/?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=diwali_sale_2026</td><td><span class="pill">Paid Social</span></td><td>OK</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <main>
   <div class="wrap">
-    <div class="tool-grid">
-      <article class="tool-card">
-        <span class="tag">Most searched</span>
-        <h2><a href="tools/utm-builder/">Bulk UTM Builder</a></h2>
-        <p>Build one link or up to 500 tagged links at once. Presets for Google Ads, Meta Ads, WhatsApp and email, GA4 channel preview, naming convention builder and CSV export.</p>
-        <a class="btn" href="tools/utm-builder/">Open the UTM builder</a>
-      </article>
-      <article class="tool-card">
-        <span class="tag">Creative checks</span>
-        <h2><a href="tools/ad-specs-checker/">Ad Specs Checker</a></h2>
-        <p>Drop in an image or video and check its size, ratio and file size against current Meta, Google Performance Max, Demand Gen and YouTube specs. Get a clear pass or fail with the exact fix.</p>
-        <a class="btn" href="tools/ad-specs-checker/">Check your ad specs</a>
-      </article>
-      <article class="tool-card">
-        <span class="tag">Google Ads</span>
-        <h2><a href="tools/rsa-preview/">RSA Preview and Validator</a></h2>
-        <p>Paste up to 15 headlines and 4 descriptions. Live character counts, duplicate checks, pinning simulator and rotating mobile and desktop previews, ready to export as CSV.</p>
-        <a class="btn" href="tools/rsa-preview/">Preview your RSA</a>
-      </article>
-    </div>
+    <div class="ad-slot ad-slot-leaderboard"><span class="ad-slot-label">Advertisement</span></div>
 
-    <section class="panel">
+    <section class="section" id="tools">
+      <div class="section-head">
+        <h2>Three tools for the jobs you repeat every week</h2>
+        <p>Tagging links correctly, checking creative before upload, and validating responsive search ad copy before it goes live.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <span class="tag">Most searched</span>
+          <h2><a href="tools/utm-builder/">Bulk UTM Builder</a></h2>
+          <p>Build one link or up to 500 tagged links at once. Presets for Google Ads, Meta Ads, WhatsApp and email, GA4 channel preview, naming convention builder and CSV export.</p>
+          <a class="btn" href="tools/utm-builder/">Open the UTM builder</a>
+        </article>
+        <article class="tool-card">
+          <span class="tag">Creative checks</span>
+          <h2><a href="tools/ad-specs-checker/">Ad Specs Checker</a></h2>
+          <p>Drop in an image or video and check its size, ratio and file size against current Meta, Google Performance Max, Demand Gen and YouTube specs. Get a clear pass or fail with the exact fix.</p>
+          <a class="btn" href="tools/ad-specs-checker/">Check your ad specs</a>
+        </article>
+        <article class="tool-card">
+          <span class="tag">Google Ads</span>
+          <h2><a href="tools/rsa-preview/">RSA Preview and Validator</a></h2>
+          <p>Paste up to 15 headlines and 4 descriptions. Live character counts, duplicate checks, pinning simulator and rotating mobile and desktop previews, ready to export as CSV.</p>
+          <a class="btn" href="tools/rsa-preview/">Preview your RSA</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>No accounts, no uploads, no waiting. Open a tool and get the job done.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><h3>Pick a tool</h3><p>Choose the UTM builder, the ad specs checker or the RSA preview, depending on the job in front of you.</p></div>
+        <div class="step"><span class="step-num">2</span><h3>Add your inputs</h3><p>Paste your links, drop in a creative file, or paste your ad copy. Everything is processed locally in your browser.</p></div>
+        <div class="step"><span class="step-num">3</span><h3>Copy or export</h3><p>Fix anything the checker flags, then copy the result or export a CSV for your records and client approvals.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <h2>Simple pricing</h2>
+        <p>Start free. Paid plans are on the way for teams that need higher limits and saved work.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Free</h3>
+          <p class="price">Rs 0<span> / forever</span></p>
+          <ul>
+            <li>All calculators and checkers included</li>
+            <li>Bulk UTM builder, up to 500 links at once</li>
+            <li>10 generations per day on generator tools</li>
+            <li>CSV export and copy tools</li>
+            <li>No sign up needed</li>
+          </ul>
+          <a class="btn secondary" href="tools/utm-builder/">Start free</a>
+        </article>
+        <article class="price-card featured">
+          <h3>Pro</h3>
+          <p class="price">Rs 499<span> / month</span></p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Higher daily generation limits</li>
+            <li>Saved campaigns and link history</li>
+            <li>More brands and workspaces</li>
+          </ul>
+          <a class="btn" href="#pricing">Coming soon</a>
+        </article>
+        <article class="price-card">
+          <h3>Agency</h3>
+          <p class="price">Rs 1,499<span> / month</span></p>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Highest generation limits</li>
+            <li>Client ready exports and reports</li>
+            <li>Built for small agency teams</li>
+          </ul>
+          <a class="btn secondary" href="#pricing">Coming soon</a>
+        </article>
+      </div>
+      <p class="pricing-note">Paid plans are coming soon. Every tool on this page is currently free to use.</p>
+    </section>
+
+    <div class="ad-slot ad-slot-leaderboard"><span class="ad-slot-label">Advertisement</span></div>
+
+    <section class="section panel">
       <h2>Why these tools</h2>
       <p>Most ad tools ask you to create an account before you can do anything. These do not. Each tool works fully on your device, so your campaign names, links and ad copy stay with you. They cover the three jobs media buyers repeat every week: tagging links correctly, checking creative before upload, and validating responsive search ad copy before it goes live.</p>
       <p>Built for advertisers in India and worldwide who run Google Ads, Meta Ads, WhatsApp campaigns and email, and who report in GA4.</p>
@@ -66,7 +186,7 @@
 
     <section class="faq">
       <h2>Frequently asked questions</h2>
-      <details><summary>Are these tools really free?</summary><p>Yes. All three tools are free to use with no account and no usage cap. They run on static pages with no server processing.</p></details>
+      <details><summary>Are these tools really free?</summary><p>Yes. All three tools are currently free to use with no account. They run on static pages with no server processing.</p></details>
       <details><summary>Is my data uploaded anywhere?</summary><p>No. Files, links and ad copy are processed in your browser only. Closing the tab clears everything.</p></details>
       <details><summary>Which platforms do the tools cover?</summary><p>Google Ads, Meta Ads (Facebook and Instagram), YouTube, WhatsApp and email, with GA4 channel grouping shown in the UTM builder.</p></details>
       <details><summary>Can I export the results?</summary><p>Yes. The UTM builder and the RSA tool both export CSV files, and every result can be copied in one click.</p></details>
